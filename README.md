@@ -1,2 +1,23 @@
-# agent-shell-idea
-Idea: one shell window to host multiple desktop AI agent apps (Muse, Doubao, WorkBuddy) with sidebar switching — native apps, not web versions.
+# Agent Shell — 一个窗口装下所有桌面 AI Agent（需求帖）
+
+## 痛点
+我桌面上同时开着 4 个 AI Agent 桌面应用（Muse、豆包、WorkBuddy 等），满屏幕都是窗口。想一边工作、一边看视频、一边查网页，屏幕根本不够用，切换窗口非常麻烦。FancyZones 分屏试过了，只是把窗口铺满，没有解决问题。
+
+## 想要的样子
+一个壳程序窗口：
+- 左边一排按钮/图标，列出已接入的桌面 Agent 应用
+- 右边显示当前选中的 Agent
+- 点按钮切换，切换要快，状态不丢失
+
+## 关键要求
+- 必须是桌面应用本体，不是网页版嵌套（网页版没有文件访问/电脑控制等桌面能力）
+- 不改变各 Agent 原有功能和登录状态
+- 缩放、输入法焦点、弹窗要正常
+- Windows 优先
+
+## 可能的技术路线（供参考）
+- 窗口重挂载（Win32 SetParent 把已有窗口吸进壳里）
+- 难点：Electron 应用的缩放适配、焦点管理、弹窗捕获、应用更新后的兼容
+
+## 说明
+这是需求帖，我是用户不是开发者。谁有兴趣做这个项目，欢迎 fork / 开 issue 讨论，我愿意当第一个测试用户并反馈问题。
